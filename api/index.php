@@ -119,6 +119,20 @@ if ($route === 'auth/logout' && $method === 'POST') {
 }
 if ($route === 'auth/me') out(['ok' => true, 'user' => $me]);
 
+// ---------- ticket so the app can open website pages already logged in (see web_login.php) ----------
+if ($route === 'auth/web-ticket' && $method === 'POST') {
+    $conn->query("CREATE TABLE IF NOT EXISTS api_web_tickets (
+        id INT AUTO_INCREMENT PRIMARY KEY, user_id INT NOT NULL, ticket_hash CHAR(64) NOT NULL,
+        expires_at DATETIME NOT NULL, used TINYINT(1) NOT NULL DEFAULT 0, UNIQUE KEY uq_ticket (ticket_hash))");
+    $ticket = bin2hex(random_bytes(24));
+    $hash = hash('sha256', $ticket);
+    $uid = (int)$me['id'];
+    $st = $conn->prepare("INSERT INTO api_web_tickets (user_id, ticket_hash, expires_at) VALUES (?, ?, DATE_ADD(NOW(), INTERVAL 2 MINUTE))");
+    $st->bind_param('is', $uid, $hash);
+    if (!$st->execute()) fail('Could not create sign-in ticket.', 500);
+    out(['ok' => true, 'ticket' => $ticket]);
+}
+
 // ---------- COMPANY PROFILE (read) ----------
 if ($route === 'company' && $method === 'GET') {
     $r = one($conn, "SELECT * FROM company_profile ORDER BY id ASC LIMIT 1");

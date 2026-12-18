@@ -14,6 +14,7 @@ import 'sales_collection_screen.dart';
 import 'receive_money_screen.dart';
 import 'sales_report_screen.dart';
 import 'customer_ledger_screen.dart';
+import 'web_page_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -56,7 +57,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _tile(String t, Widget Function() page, {IconData icon = Icons.chevron_right}) =>
       ListTile(dense: true, leading: Icon(icon, size: 20), title: Text(t), onTap: () => _open(page()));
 
-  Widget _soon(String t) => _tile(t, () => ComingSoonScreen(title: t));
+  Widget _web(String t, String page) => _tile(t, () => WebPageScreen(title: t, page: page));
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +82,7 @@ class _HomeScreenState extends State<HomeScreen> {
             _tile('Customer Master', () => const MasterListScreen(kind: MasterKind.customers)),
             _tile('Supplier Master', () => const MasterListScreen(kind: MasterKind.suppliers)),
             _tile('GST Master', () => const GstScreen()),
-            _tile('Accounts Master', () => const AccountsScreen()),
+            _web('Accounts Master', 'accounts.php'),
             _tile('Unit Master', () => const MasterListScreen(kind: MasterKind.units)),
             _tile('User Master', () => const MasterListScreen(kind: MasterKind.users)),
           ]),
@@ -89,27 +90,28 @@ class _HomeScreenState extends State<HomeScreen> {
             _tile('Sales Invoice', () => const InvoiceFormScreen()),
             _tile('Invoice History', () => const InvoiceListScreen()),
             _tile('Sales Collection', () => const SalesCollectionScreen()),
+            _web('Combined / Edit Receipts', 'sales_collection.php'),
             _tile('Receive Money', () => const ReceiveMoneyScreen()),
             _tile('Sales Report', () => const SalesReportScreen()),
             _tile('Customer Ledger', () => const CustomerLedgerScreen()),
           ]),
           ExpansionTile(leading: const Icon(Icons.shopping_cart_outlined), title: const Text('Purchase'), children: [
-            _soon('Purchase Entry'),
-            _soon('Purchase History'),
-            _soon('Spend Money'),
-            _soon('Purchase Report'),
+            _web('Purchase Entry', 'purchase.php'),
+            _web('Purchase History', 'purchase_list.php'),
+            _web('Spend Money', 'spend_money.php'),
+            _web('Purchase Report', 'purchase_report.php'),
           ]),
           ExpansionTile(leading: const Icon(Icons.account_balance_outlined), title: const Text('Accounts'), children: [
-            _soon('Journal Entry'),
-            _soon('Ledger Account'),
-            _soon('Trial Balance'),
-            _soon('Profit & Loss Acc'),
-            _soon('Balance Sheet'),
-            _soon('Bank Reconciliation'),
-            _soon('GST Report'),
+            _web('Journal Entry', 'journal_entry.php'),
+            _web('Ledger Account', 'account_ledger.php'),
+            _web('Trial Balance', 'trial_balance.php'),
+            _web('Profit & Loss Acc', 'profit_loss.php'),
+            _web('Balance Sheet', 'balance_sheet.php'),
+            _web('Bank Reconciliation', 'bank_reconciliation.php'),
+            _web('GST Report', 'gst_details_report.php'),
           ]),
           const Divider(),
-          ListTile(leading: const Icon(Icons.business), title: const Text('Company Profile'), onTap: () => _open(const CompanyScreen())),
+          ListTile(leading: const Icon(Icons.business), title: const Text('Company Profile'), onTap: () => _open(const WebPageScreen(title: 'Company Profile', page: 'company_profile.php'))),
           ListTile(
             leading: const Icon(Icons.logout, color: AppColors.rose),
             title: const Text('Logout', style: TextStyle(color: AppColors.rose)),
