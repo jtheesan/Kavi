@@ -103,6 +103,10 @@ class Api {
   static Future<dynamic> get(String route, {Map<String, String>? query}) async =>
       (await _send('GET', route, query: query))['data'];
 
+  /// For endpoints that return extra top-level fields next to "ok" (reports).
+  static Future<Map<String, dynamic>> getRaw(String route, {Map<String, String>? query}) async =>
+      (await _send('GET', route, query: query)) as Map<String, dynamic>;
+
   static Future<Map<String, dynamic>> post(String route, Map<String, dynamic> body, {Map<String, String>? query}) async =>
       (await _send('POST', route, body: body, query: query)) as Map<String, dynamic>;
 

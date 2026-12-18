@@ -1,4 +1,4 @@
-# Kavinesh Polymers – Mobile App (Phase 1)
+# Kavinesh Polymers – Mobile App (Phase 3: Sales + Receive Money + Reports)
 
 Two parts:
 
@@ -30,3 +30,19 @@ First launch: type your website address (e.g. `https://yourdomain.com/kavinesh_i
 3. Open the repository's **Actions** tab, choose **Build Android APK**, click **Run workflow**.
 4. After about 5-8 minutes open the finished run and download **kavinesh-apk** (contains `app-release.apk`).
 5. Copy the APK to your phone, tap it, and allow "Install unknown apps" when asked.
+
+
+## What is in Phase 2 (Sales)
+- Sales Invoice: create and amend (SGST+CGST or IGST, product picker from master, sales account), delete.
+- Posting to Sales / Output GST / Accounts Receivable (1-1004) exactly like the website (same posting log table).
+- Sales Collection: pending invoices, receive payment (deposit account, mode, reference), receipts list, delete receipt.
+- Update `api/` on the server (new file `api/sales.php` + updated `api/index.php`) BEFORE installing the new app.
+- Safety difference vs website: the app will not delete an invoice that still has receipts; delete the receipts first.
+
+
+## What is in Phase 3
+- Receive Money: customer receipt and other income / capital entries, list, delete (balances reversed). Same postings as receive_money.php.
+- Sales Report: filters All / Month / Date Between / Product / Customer, tax allocated per line, totals.
+- Customer Ledger: financial-year or monthly ledger with opening balance, receipts and running Dr/Cr balance.
+- Invoice PDF: Print / Share button on the invoice screen (tax invoice with amount in words).
+- Server: upload `api/index.php`, `api/sales.php` and the NEW `api/phase3.php`.

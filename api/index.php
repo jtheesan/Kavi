@@ -298,4 +298,7 @@ if ($route === 'invoices' && $method === 'GET') {
     out(['ok' => true, 'data' => $list]);
 }
 
+require __DIR__ . '/sales.php';
+require __DIR__ . '/phase3.php';
+
 fail('Unknown API route: ' . $route . ' (' . $method . ')', 404);

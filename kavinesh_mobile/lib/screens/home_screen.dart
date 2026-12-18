@@ -9,6 +9,11 @@ import 'invoice_list_screen.dart';
 import 'company_screen.dart';
 import 'accounts_screen.dart';
 import 'coming_soon_screen.dart';
+import 'invoice_form_screen.dart';
+import 'sales_collection_screen.dart';
+import 'receive_money_screen.dart';
+import 'sales_report_screen.dart';
+import 'customer_ledger_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -81,12 +86,12 @@ class _HomeScreenState extends State<HomeScreen> {
             _tile('User Master', () => const MasterListScreen(kind: MasterKind.users)),
           ]),
           ExpansionTile(leading: const Icon(Icons.point_of_sale), title: const Text('Sales'), children: [
-            _soon('Sales Invoice'),
+            _tile('Sales Invoice', () => const InvoiceFormScreen()),
             _tile('Invoice History', () => const InvoiceListScreen()),
-            _soon('Sales Collection'),
-            _soon('Receive Money'),
-            _soon('Sales Report'),
-            _soon('Customer Ledger'),
+            _tile('Sales Collection', () => const SalesCollectionScreen()),
+            _tile('Receive Money', () => const ReceiveMoneyScreen()),
+            _tile('Sales Report', () => const SalesReportScreen()),
+            _tile('Customer Ledger', () => const CustomerLedgerScreen()),
           ]),
           ExpansionTile(leading: const Icon(Icons.shopping_cart_outlined), title: const Text('Purchase'), children: [
             _soon('Purchase Entry'),

@@ -10,3 +10,7 @@ String dmy(dynamic v) {
   final d = DateTime.tryParse(s);
   return d == null ? s : DateFormat('dd-MM-yyyy').format(d);
 }
+
+/// API expects yyyy-MM-dd
+String ymd(DateTime d) => DateFormat('yyyy-MM-dd').format(d);
+double round2(double v) => (v * 100).round() / 100;
